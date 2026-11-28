@@ -3,6 +3,8 @@ name: Build Forge 1.16.5 Mod
 on:
   push:
     branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
   workflow_dispatch:
 
 permissions:
