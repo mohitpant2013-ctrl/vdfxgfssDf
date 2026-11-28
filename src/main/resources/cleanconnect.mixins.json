@@ -6,7 +6,6 @@
   "refmap": "cleanconnect.refmap.json",
   "client": [
     "HandshakeBypassMixin",
-    "DownloadTerrainMixin",
     "SafePacketHandlerMixin"
   ],
   "injectors": {
