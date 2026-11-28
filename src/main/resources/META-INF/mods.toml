@@ -1,0 +1,27 @@
+modLoader="javafml"
+loaderVersion="[36,)"
+license="MIT"
+
+[[mods]]
+modId="cleanconnect"
+version="${file.jarVersion}"
+displayName="CleanConnect"
+displayTest="IGNORE_ALL_VERSION"
+description='''
+Automatic client-side multiplayer optimizer & bug fixer for Forge 1.16.5.
+Bypasses proxy handshake stalls, prevents overlapping connections/chat bleed, and auto-dismisses stuck Loading Terrain screens.
+'''
+
+[[dependencies.cleanconnect]]
+    modId="forge"
+    mandatory=true
+    versionRange="[36,)"
+    ordering="NONE"
+    side="CLIENT"
+
+[[dependencies.cleanconnect]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.16.5,1.17)"
+    ordering="NONE"
+    side="CLIENT"

@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.cleanconnect.mod.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "refmap": "cleanconnect.refmap.json",
+  "client": [
+    "HandshakeBypassMixin",
+    "DownloadTerrainMixin",
+    "SafePacketHandlerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
