@@ -2,6 +2,7 @@ package com.cleanconnect.mod;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screen.ConnectingScreen;
+import net.minecraft.client.gui.screen.DownloadTerrainScreen;
 import net.minecraft.client.network.play.ClientPlayNetHandler;
 import net.minecraft.network.NetworkManager;
 import net.minecraft.util.text.StringTextComponent;
@@ -9,6 +10,7 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.client.event.GuiOpenEvent;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.ExtensionPoint;
 import net.minecraftforge.fml.ModLoadingContext;
@@ -32,12 +34,32 @@ public class CleanConnectMod {
     }
 
     public static class ClientSessionCleaner {
+        private int cleanconnect$terrainScreenTicks = 0;
 
         @SubscribeEvent
         public void onGuiOpen(GuiOpenEvent event) {
             if (event.getGui() instanceof ConnectingScreen) {
                 Minecraft mc = Minecraft.getInstance();
+                cleanconnect$terrainScreenTicks = 0;
                 purgeClientSession(mc, true);
+            }
+        }
+
+        @SubscribeEvent
+        public void onClientTick(TickEvent.ClientTickEvent event) {
+            if (event.phase != TickEvent.Phase.END) {
+                return;
+            }
+
+            Minecraft mc = Minecraft.getInstance();
+            if (mc.screen instanceof DownloadTerrainScreen) {
+                cleanconnect$terrainScreenTicks++;
+                if (cleanconnect$terrainScreenTicks >= 20) {
+                    cleanconnect$terrainScreenTicks = 0;
+                    mc.setScreen(null);
+                }
+            } else {
+                cleanconnect$terrainScreenTicks = 0;
             }
         }
 
@@ -51,12 +73,14 @@ public class CleanConnectMod {
                 } catch (Exception ignored) {
                 }
             }
+            cleanconnect$terrainScreenTicks = 0;
             purgeClientSession(mc, true);
         }
 
         @SubscribeEvent
         public void onServerJoin(ClientPlayerNetworkEvent.LoggedInEvent event) {
             Minecraft mc = Minecraft.getInstance();
+            cleanconnect$terrainScreenTicks = 0;
             if (mc.gui != null && mc.gui.getChat() != null) {
                 mc.gui.getChat().clearMessages(false);
             }
