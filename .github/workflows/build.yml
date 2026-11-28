@@ -5,6 +5,9 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -14,19 +17,24 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up JDK 8
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           java-version: '8'
           distribution: 'temurin'
 
-      - name: Make gradlew executable
-        run: chmod +x gradlew
+      # This repository does not contain Gradle Wrapper files.
+      # Install the Gradle version supported by ForgeGradle 5.1 instead.
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '7.3.3'
 
       - name: Build Mod JAR
-        run: ./gradlew build --no-daemon
+        run: gradle build --no-daemon
 
       - name: Upload Compiled Mod JAR
         uses: actions/upload-artifact@v4
         with:
           name: CleanConnect-1.16.5-Mod
           path: build/libs/*.jar
+          if-no-files-found: error
